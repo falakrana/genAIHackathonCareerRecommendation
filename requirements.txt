@@ -1,0 +1,6 @@
+flask
+pandas
+chromadb
+python-dotenv
+langchain
+langchain-google-genai

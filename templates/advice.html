@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Career Advice for {{ profile.name }}</h2>
+
+<h4>Top Matches</h4>
+<ul>
+  {% for job in matches %}
+  <li><strong>{{ job.title }}</strong> ({{ job.level }}, Salary: {{ job.salary }})</li>
+  {% endfor %}
+</ul>
+
+<h4>Skill Gaps</h4>
+<ul>
+  {% for role, gap in gaps.items() %}
+  <li>{{ role }}: {{ gap|join(', ') if gap else "No major gaps" }}</li>
+  {% endfor %}
+</ul>
+
+<h4>Progression Suggestions</h4>
+<ul>
+  {% for role, suggestion in progression.items() %}
+  <li>{{ role }}: {{ suggestion }}</li>
+  {% endfor %}
+</ul>
+
+{% if ai_text %}
+<div class="mt-4 p-3 bg-white border rounded">
+  <h4>AI-Powered Career Advice</h4>
+  <p>{{ ai_text|safe }}</p>
+</div>
+{% endif %}
+{% endblock %}

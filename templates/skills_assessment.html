@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Skills Assessment</h2>
+<p><strong>{{ profile.name }}</strong>, we’ll now analyze your skills: <em>{{ profile.skills|join(', ') }}</em></p>
+<form method="post">
+  <button type="submit" class="btn btn-primary">Get Career Advice</button>
+</form>
+{% endblock %}
